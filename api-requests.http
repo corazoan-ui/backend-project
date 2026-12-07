@@ -1,0 +1,48 @@
+@baseUrl = http://localhost:5000
+
+### Health Check
+GET {{baseUrl}}/api/health
+
+### Dashboard Summary
+GET {{baseUrl}}/api/dashboard/summary
+
+### Dashboard Flagged Items
+GET {{baseUrl}}/api/dashboard/flagged
+
+### Get Equipment List
+GET {{baseUrl}}/api/equipment?category=Microphone&page=1&limit=10
+
+### Create Equipment
+POST {{baseUrl}}/api/equipment
+Content-Type: application/json
+
+{
+  "name": "Sennheiser e835 Vocal Mic",
+  "category": "Microphone",
+  "assetTag": "MIC-DEMO-01",
+  "status": "available",
+  "condition": "new",
+  "notes": "Testing HTTP collection"
+}
+
+### Get Issues List
+GET {{baseUrl}}/api/issues?status=open
+
+### Create Issue
+POST {{baseUrl}}/api/issues
+Content-Type: application/json
+
+{
+  "eventName": "Live Concert Demo",
+  "borrowerName": "John Doe",
+  "borrowerContact": "john.doe@test.com",
+  "issuedBy": "Desk Manager",
+  "expectedReturnDate": "2026-11-28T18:00:00.000Z",
+  "items": [
+    {
+      "equipment": "6745582f3a401c10d3210001",
+      "conditionAtIssue": "good",
+      "issueNotes": "Provided with pouch"
+    }
+  ]
+}

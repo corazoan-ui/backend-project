@@ -1,0 +1,138 @@
+{
+  "info": {
+    "name": "EquipmentReturn Desk API",
+    "description": "Postman Collection for EquipmentReturn Desk College Assignment API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}/api/health", "host": ["{{baseUrl}}"], "path": ["api", "health"] }
+      }
+    },
+    {
+      "name": "Dashboard Summary",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}/api/dashboard/summary", "host": ["{{baseUrl}}"], "path": ["api", "dashboard", "summary"] }
+      }
+    },
+    {
+      "name": "Dashboard Flagged Items",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}/api/dashboard/flagged", "host": ["{{baseUrl}}"], "path": ["api", "dashboard", "flagged"] }
+      }
+    },
+    {
+      "name": "List Equipment",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/equipment?category=Microphone&status=available&page=1&limit=20",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "equipment"],
+          "query": [
+            { "key": "category", "value": "Microphone" },
+            { "key": "status", "value": "available" },
+            { "key": "page", "value": "1" },
+            { "key": "limit", "value": "20" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Create Equipment",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Sennheiser EW-D Wireless Mic\",\n  \"category\": \"Microphone\",\n  \"assetTag\": \"MIC-888\",\n  \"status\": \"available\",\n  \"condition\": \"new\",\n  \"notes\": \"Newly purchased for auditorium\"\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/api/equipment", "host": ["{{baseUrl}}"], "path": ["api", "equipment"] }
+      }
+    },
+    {
+      "name": "Update Equipment",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"condition\": \"fair\",\n  \"notes\": \"Minor scratch on body\"\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/api/equipment/:id", "host": ["{{baseUrl}}"], "path": ["api", "equipment", ":id"] }
+      }
+    },
+    {
+      "name": "Delete Equipment",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}/api/equipment/:id", "host": ["{{baseUrl}}"], "path": ["api", "equipment", ":id"] }
+      }
+    },
+    {
+      "name": "List Issues",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/issues?status=open&page=1&limit=20",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "issues"],
+          "query": [
+            { "key": "status", "value": "open" },
+            { "key": "page", "value": "1" },
+            { "key": "limit", "value": "20" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Create Issue (Checkout)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"eventName\": \"Annual College Cultural Night\",\n  \"borrowerName\": \"Alice Student\",\n  \"borrowerContact\": \"alice@college.edu\",\n  \"issuedBy\": \"David Lab Tech\",\n  \"expectedReturnDate\": \"2026-11-28T18:00:00Z\",\n  \"items\": [\n    {\n      \"equipment\": \"<EQUIPMENT_ID>\",\n      \"conditionAtIssue\": \"good\",\n      \"issueNotes\": \"Cable wrapped\"\n    }\n  ]\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/api/issues", "host": ["{{baseUrl}}"], "path": ["api", "issues"] }
+      }
+    },
+    {
+      "name": "Get Issue By ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}/api/issues/:id", "host": ["{{baseUrl}}"], "path": ["api", "issues", ":id"] }
+      }
+    },
+    {
+      "name": "Process Return Checklist (Partial / Damaged / Missing)",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"returns\": [\n    {\n      \"equipmentId\": \"<EQUIPMENT_ID>\",\n      \"returned\": true,\n      \"conditionAtReturn\": \"damaged\",\n      \"returnNotes\": \"Cable cut near jack\"\n    }\n  ]\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/api/issues/:id/return", "host": ["{{baseUrl}}"], "path": ["api", "issues", ":id", "return"] }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000"
+    }
+  ]
+}
